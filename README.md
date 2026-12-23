@@ -45,11 +45,9 @@ npm run build
 
 ## Put it on Vercel
 
-The Git repository is **this folder (`web`)**, not the folder above it. The folder above also holds Satya's answers, the plans and the reports, and those must not be uploaded. Keep the repository **private** and under a personal GitHub account: Vercel's free plan does not deploy private repositories of a GitHub organization.
+The Git repository is this folder (`web`), not the folder above it. **The repository is public:** everyone can read what is pushed. Keys, private notes and personal details do not belong in this folder. Keys go into Vercel's environment variables, and on a computer into `.env.local`, which Git leaves out.
 
-Commit, publish and push with **GitHub Desktop**, signed in to the account that owns this project. Do not use `gh` or `git push` on the command line: they can be signed in to a different account.
-
-Then open [vercel.com/new](https://vercel.com/new) in a private browser window, sign in with **the same GitHub account**, import the repository and press **Deploy**. Change no settings: the repository starts at this folder, Vercel detects Next.js by itself, and no environment variables are needed yet. After that, every push to `main` puts the new version online.
+Commit and push with **GitHub Desktop**, signed in to the account that owns the repository. For the first time on Vercel, open [vercel.com/new](https://vercel.com/new), sign in with the same GitHub account, import the repository and press **Deploy**. Change no settings: Vercel detects Next.js by itself, and no environment variables are needed yet. After that, every push to `main` puts the new version online.
 
 Things to know:
 
