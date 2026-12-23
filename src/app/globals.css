@@ -1,0 +1,620 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-display-small: var(--font-fraunces-small), ui-serif, Georgia, serif;
+
+  /* night sky */
+  --color-ink-950: #05041a;
+  --color-ink-900: #090720;
+  --color-ink-800: #100d2e;
+  --color-ink-700: #19153f;
+  --color-ink-600: #241e57;
+
+  /* text */
+  --color-mist-50: #f8f5ff;
+  --color-mist-100: #ece7fb;
+  --color-mist-200: #d7d0f0;
+  --color-mist-300: #bdb5de;
+  --color-mist-400: #9f97c4;
+  --color-mist-500: #827aa8;
+
+  /* the aura */
+  --color-aura-rose: #f5a8e8;
+  --color-aura-violet: #a78bfa;
+  --color-aura-indigo: #7c83ff;
+  --color-aura-cyan: #6ee7f5;
+
+  /* warm light */
+  --color-gold-100: #fff3d1;
+  --color-gold-200: #fde6ae;
+  --color-gold-300: #f7d386;
+  --color-gold-400: #efbd62;
+  --color-gold-500: #dfa243;
+
+  --animate-marquee: marquee 60s linear infinite;
+  --animate-drift: drift 26s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 40s ease-in-out infinite alternate-reverse;
+  --animate-breathe: breathe 7s ease-in-out infinite;
+  --animate-spin-slower: spin 90s linear infinite;
+  --animate-spin-reverse: spin-reverse 120s linear infinite;
+  --animate-twinkle: twinkle 5s ease-in-out infinite;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translate3d(-4%, -3%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(5%, 4%, 0) scale(1.12);
+    }
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.85;
+    }
+    50% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+  }
+  @keyframes spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  background: var(--color-ink-950);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  /* paragraphs avoid leaving one short word alone on the last line */
+  text-wrap: pretty;
+}
+
+body {
+  background: var(--color-ink-950);
+  color: var(--color-mist-100);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(167, 139, 250, 0.38);
+  color: #fff;
+}
+
+/*
+ * A grid item may shrink below the width of what is inside it. Without this, one wide row inside
+ * (a table, a row of tabs or of days) pushes the whole page sideways on a phone.
+ * It sits in the base layer so a min-width class on an element still wins.
+ */
+@layer base {
+  .grid > * {
+    min-width: 0;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-gold-300);
+    outline-offset: 3px;
+  }
+}
+
+/* The first stop of the Tab key: a door past the menu, seen only when it is reached. */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background: var(--color-gold-300);
+  color: #1a1238;
+  padding: 0.8rem 1.3rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- the sky behind every page ---------- */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, #1b1450 0%, rgba(27, 20, 80, 0) 60%),
+    radial-gradient(90% 60% at 100% 100%, #0e1c4a 0%, rgba(14, 28, 74, 0) 55%),
+    linear-gradient(180deg, #06051c 0%, #05041a 55%, #070522 100%);
+}
+
+.sky-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: -50%;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 34% 72%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 38%, rgba(253, 230, 174, 0.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 76% 84%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 12%, rgba(196, 181, 253, 0.9) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 22% 52%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 66% 60%, rgba(110, 231, 245, 0.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 8%, rgba(255, 255, 255, 0.7) 50%, transparent 51%);
+  background-size: 520px 520px;
+  opacity: 0.55;
+}
+
+.sky-stars-far {
+  background-size: 340px 340px;
+  opacity: 0.28;
+  transform: rotate(18deg);
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='0.9'/></svg>");
+}
+
+/*
+ * Everything in this block is one of the site's own building blocks (cards, buttons, fields).
+ * They sit in the "components" layer so that a spacing or colour class written on an element
+ * can still change them. Outside a layer they would always win, and "pl-9" on a field would do nothing.
+ */
+@layer components {
+  /* ---------- type ---------- */
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  /* The same typeface at small sizes. The large cut is too tight there, and words seem to run together. */
+  .display-sm {
+    font-family: var(--font-display-small);
+    letter-spacing: -0.005em;
+    word-spacing: 0.04em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  .text-aura {
+    background: linear-gradient(100deg, #f9c2ee 0%, #c9b3ff 34%, #9fb6ff 62%, #7fe9f5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    /* It is painted only inside its own box, so the box needs room for the tails of y, g and f. */
+    margin: -0.08em -0.12em -0.26em;
+    padding: 0.08em 0.12em 0.26em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .text-gold {
+    background: linear-gradient(100deg, #fff3d1 0%, #f7d386 45%, #efbd62 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold-300);
+  }
+
+  /* ---------- long pages on a phone ---------- */
+
+  /*
+   * A phone lays out a whole page at once, also the parts far below the screen. A block with this class waits until it
+   * comes near. Until then the phone keeps its place open with the height in --tall. That is the height the block really
+   * has on a phone, without its own padding. If it is wrong, the page jumps and links to a place further down land beside
+   * it, so measure again after a larger change to a block. A little too small is safer than too large.
+   */
+  @media (max-width: 39.99rem) {
+    .when-near {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto var(--tall);
+      /* shadows may still reach past the block's edge */
+      overflow-clip-margin: 5rem;
+    }
+  }
+
+  /* ---------- surfaces ---------- */
+
+  .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0%, rgba(255, 255, 255, 0.025) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 30px 70px -40px rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .glass-quiet {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* a card whose edge carries the aura colours */
+  .edge {
+    position: relative;
+    border-radius: 1.75rem;
+    background: linear-gradient(180deg, rgba(28, 23, 72, 0.72) 0%, rgba(13, 11, 40, 0.82) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 40px 80px -50px rgba(0, 0, 0, 0.9);
+  }
+
+  .edge::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(245, 168, 232, 0.55), rgba(124, 131, 255, 0.18) 38%, rgba(110, 231, 245, 0.42) 100%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .edge-gold::before {
+    background: linear-gradient(140deg, rgba(253, 230, 174, 0.75), rgba(239, 189, 98, 0.15) 45%, rgba(245, 168, 232, 0.4) 100%);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  }
+
+  /* ---------- buttons ---------- */
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1;
+    padding: 0.95rem 1.5rem;
+    transition:
+      transform 0.25s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+      box-shadow 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .btn:disabled,
+  .btn:disabled:hover {
+    transform: none;
+  }
+
+  /* a button that cannot be pressed yet: plainly off, not a dim gold that looks brown */
+  .btn-off {
+    color: var(--color-mist-400);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: not-allowed;
+  }
+
+  .btn-gold {
+    color: #1a1238;
+    background: linear-gradient(100deg, #fff1c9 0%, #f7d386 45%, #f0b55a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 14px 40px -12px rgba(239, 189, 98, 0.55),
+      0 0 0 1px rgba(253, 230, 174, 0.35);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      0 22px 50px -12px rgba(239, 189, 98, 0.7),
+      0 0 0 1px rgba(253, 230, 174, 0.55);
+  }
+
+  .btn-ghost {
+    color: var(--color-mist-50);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .btn-sm {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 9999px;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-mist-200);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* ---------- the orb drawn with plain CSS (shown while the 3D one loads, and when motion is reduced) ---------- */
+
+  .orb {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0) 16%),
+      radial-gradient(circle at 30% 30%, #f9c2ee 0%, rgba(249, 194, 238, 0) 46%),
+      radial-gradient(circle at 72% 70%, #6ee7f5 0%, rgba(110, 231, 245, 0) 52%),
+      radial-gradient(circle at 50% 50%, #8b6cff 0%, #3a2190 62%, #170e4a 100%);
+    box-shadow:
+      0 0 70px 10px rgba(167, 139, 250, 0.55),
+      0 0 170px 50px rgba(124, 131, 255, 0.3),
+      inset -18px -22px 60px rgba(8, 4, 40, 0.75);
+  }
+
+  .orb-ring {
+    position: absolute;
+    border-radius: 9999px;
+    border: 1px solid rgba(253, 230, 174, 0.35);
+  }
+
+  /* ---------- small helpers ---------- */
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .z-lift-1 {
+    transform: translateZ(28px);
+  }
+
+  .z-lift-2 {
+    transform: translateZ(56px);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-mist-50);
+    transition:
+      border-color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-mist-500);
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: rgba(247, 211, 134, 0.7);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  select.field option {
+    background: #100d2e;
+    color: #ece7fb;
+  }
+
+  /* a row that scrolls sideways by touch, without showing a scrollbar */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ---------- arriving on screen ---------- */
+
+/* Without script, everything is simply visible. With script, each piece waits until it is seen. */
+html.js .reveal {
+  opacity: 0;
+  transform: translate3d(0, var(--y, 18px), 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.21, 0.47, 0.32, 0.98),
+    transform 0.55s cubic-bezier(0.21, 0.47, 0.32, 0.98);
+  transition-delay: var(--d, 0s);
+}
+
+html.js .reveal[data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+/* During a quick swipe on a touch screen there is no time for an effect. See RevealScript.tsx. */
+html.js .reveal[data-in="now"] {
+  transition: none;
+}
+
+/*
+ * The top of a page does not wait. It is there with the first picture of the page, faint, and brightens by itself.
+ * If it waited for the script, a slow phone would show an empty page for a second or two.
+ */
+@keyframes opening {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, var(--y, 18px), 0);
+  }
+}
+
+.opening {
+  animation: opening 0.55s cubic-bezier(0.21, 0.47, 0.32, 0.98) var(--d, 0s) backwards;
+}
+
+/* Once is enough. Without this it would play again each time the visitor comes back to the page. */
+.opening[data-in] {
+  animation: none;
+}
+
+/*
+ * What a page shows before its script runs is meant for its plain address. An address with choices in it, such as
+ * /book?step=3 or /practitioners?kind=astrologer, leads to something else, so then this keeps its place unseen.
+ */
+.has-query .plain-address-only {
+  visibility: hidden;
+}
+
+.stagger > .reveal:nth-child(2) { --d: calc(var(--gap, 0.09s) * 1); }
+.stagger > .reveal:nth-child(3) { --d: calc(var(--gap, 0.09s) * 2); }
+.stagger > .reveal:nth-child(4) { --d: calc(var(--gap, 0.09s) * 3); }
+.stagger > .reveal:nth-child(5) { --d: calc(var(--gap, 0.09s) * 4); }
+.stagger > .reveal:nth-child(6) { --d: calc(var(--gap, 0.09s) * 5); }
+.stagger > .reveal:nth-child(7) { --d: calc(var(--gap, 0.09s) * 6); }
+.stagger > .reveal:nth-child(8) { --d: calc(var(--gap, 0.09s) * 7); }
+.stagger > .reveal:nth-child(9) { --d: calc(var(--gap, 0.09s) * 8); }
+.stagger > .reveal:nth-child(n + 10) { --d: calc(var(--gap, 0.09s) * 9); }
+
+/* The brass wheel turns the way the sky does, once in five minutes. The planets on it turn back, so their letters stay upright. */
+@keyframes wheel-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wheel-turn {
+  animation: wheel-turn 300s linear infinite;
+}
+
+.wheel-turn-back {
+  animation: wheel-turn 300s linear infinite reverse;
+}
+
+/* When the present sky is known, the wheel turns to it. */
+.wheel-settle {
+  transition: transform 1.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* The ball of light in the middle of the wheel. */
+.orb-lit {
+  background:
+    radial-gradient(circle at 33% 26%, #ffffff 0%, rgba(255, 255, 255, 0) 26%),
+    radial-gradient(circle at 74% 74%, #a9ecff 0%, rgba(169, 236, 255, 0) 46%),
+    radial-gradient(circle at 40% 38%, #ffd3f4 0%, #d3a6ff 46%, #9a86ff 80%, #e6dcff 100%);
+  box-shadow:
+    0 0 34px 8px rgba(196, 150, 255, 0.6),
+    0 0 90px 26px rgba(140, 100, 255, 0.35);
+}
+
+.hindi {
+  font-family: "Nirmala UI", "Kohinoor Devanagari", "Noto Sans Devanagari", "Devanagari Sangam MN", sans-serif;
+}
+
+/* The hero's own entrance. It runs from CSS alone, so the headline never waits for script. */
+@keyframes word-rise {
+  from {
+    transform: translateY(115%) rotate(4deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.word {
+  display: inline-block;
+  animation: word-rise 1s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--d, 0s);
+}
+
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.21, 0.47, 0.32, 0.98) both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
