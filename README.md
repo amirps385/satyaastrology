@@ -4,14 +4,26 @@ This folder holds the design of the whole website. It is a preview to look at an
 
 ## What is in it
 
-- **16 pages:** home, practitioners, a profile for each practitioner, sessions and prices, About, the five booking steps, sign-in, joining as a practitioner, contact, and four policy pages.
-- **Two previews of the working screens,** linked from the strip at the top of every page: the astrologer's session room, and Satya's admin area with the rate chart.
-- **The brass wheel** on the home page shows the real sky over Udaipur and turns into a kundli as you scroll. See [art/README.md](art/README.md).
-- **Built with** Next.js 16, React 19, Tailwind CSS 4, Framer Motion, three.js for the 3D wheel, and astronomy-engine for the positions of the planets.
+- The home page introduces Satya and shows session fees. Visitors can choose a duration, explore six common questions or browse all 29 sessions. Booking, practitioner profiles, sign-in, the practitioner application and policy pages are part of the preview.
+- The strip above the footer links to the session room and admin previews. Use sample information in these screens.
+- The brass wheel at `/today` shows Udaipur’s sky for the selected time. Switch between the zodiac and the houses. The home page shows a summary.
+- The free Kundli at `/kundli` uses a birth time in India and a selected place. The Moon sign and numerology calculators at `/tools` also run locally. No calculator inputs are passed to the booking flow.
+- The six articles in `src/lib/guides.ts` appear in `/guides`. The sample report and workshop at `/experiences` are proposals only.
+- Built with Next.js 16, React 19, Tailwind CSS 4, Framer Motion and astronomy-engine.
+
+## Updating Satya’s introduction and images
+
+Edit the `bio` object in `src/lib/content.ts` for the home page, About and the practitioner profile. Review the AI-assisted portraits with Satya before publication. The lakeside portrait is `public/satya-hero.webp`, the study portrait is `public/satya-study.webp` and the directory uses `public/satya.webp`. Keep original reference photos outside the public repository.
+
+## Birth chart and place data
+
+The free chart is approximate. It uses the same sidereal calculations as the daily sky view, with whole-sign houses and mean nodes. Use it for exploration. A professional chart service for consultations still needs validation.
+
+`public/india-places.json` contains 6,596 entries derived from [GeoNames](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source files are `cities5000.zip` and `admin1CodesASCII.txt`. We kept places with country code IN and time zone Asia/Kolkata, joined state names, rounded coordinates to four decimal places, marked duplicate names with coordinates and ordered the list by population. Every record contains the display name, latitude and longitude. The search runs against this local list.
 
 ## What is real and what is invented
 
-- Satya's name, words, contact details, sessions and prices are real. Her words are from her answers of 13 December 2026; a new introduction from her is still to come.
+- Satya’s biography is adapted from her introduction and earlier answers. Her years of experience include personal study and practice. Review the edited text and preferred English spelling of her name with her before publication.
 - Three of the four practitioners are invented and marked "Sample profile".
 - Everything in the session room and the admin area is invented, and each page says so. The birth chart there is not calculated.
 - The times shown as taken in the booking steps follow a fixed pattern. They are not real bookings.
@@ -74,12 +86,9 @@ Things to know:
 
 In `src/lib/content.ts`, find `bio` and replace the sentences between the quotation marks. The home page, the About page and her profile all read from there.
 
-### Adding Satya's photo
+### Satya's photo
 
-Her photo is left empty for now, and her initials show in its place. When the photo is ready:
-
-1. Put the file in `public`, for example `public/satya.jpg`. A portrait shape, taller than wide, fits best.
-2. In `src/lib/content.ts`, find the line `// photo: "/satya.jpg",` in her entry and remove the two slashes.
+It is `public/satya.webp`, named in her entry in `src/lib/content.ts`. To change it, put the new file in `public` under a **new name** and write that name there; with the old name, visitors may see the old photo for some hours. A shape of 4 wide to 5 high fits every frame, about 1100 pixels wide is enough. Without a photo, a person's initials show in its place.
 
 ## Rules the wording follows
 

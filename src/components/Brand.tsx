@@ -1,17 +1,20 @@
 import Link from "next/link";
 
-/** The mark: a small aura orb beside the name. */
 export function Brand({ className = "" }: { className?: string }) {
   return (
-    <Link href="/" className={`group inline-flex items-center gap-3 ${className}`} aria-label="Universal Aura Hub, home">
-      <span className="relative grid h-9 w-9 place-items-center">
-        <span className="absolute inset-0 rounded-full bg-aura-violet/40 blur-md transition-opacity duration-500 group-hover:opacity-100" />
-        <span className="orb h-6 w-6" style={{ boxShadow: "0 0 18px 2px rgba(167,139,250,0.7)" }} />
-        <span className="absolute inset-0 rounded-full border border-gold-300/40" />
-      </span>
-      <span className="leading-none">
-        <span className="display-sm block text-[1.15rem] font-medium text-mist-50">Universal Aura Hub</span>
-      </span>
+    <Link href="/#content" className={`group inline-flex items-center gap-2.5 ${className}`} aria-label="Universal Aura Hub, home">
+      <svg viewBox="-32 -32 64 64" className="size-11 shrink-0 text-gold-300 transition-transform duration-700 group-hover:rotate-12" fill="none" stroke="currentColor" aria-hidden>
+        {Array.from({ length: 12 }, (_, i) => (
+          <g key={i} transform={`rotate(${i * 30})`}>
+            <path d="M0 -9 Q-11 -17 0 -27 Q11 -17 0 -9Z" strokeWidth="1.7" />
+            <path d="M0 -14V-22" />
+            <circle cy="-30" r="1.4" fill="currentColor" stroke="none" />
+          </g>
+        ))}
+        <circle r="8.5" strokeWidth="2" />
+        <path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7" fill="currentColor" />
+      </svg>
+      <span className="display-sm whitespace-nowrap text-[1.14rem] font-medium sm:text-xl">Universal Aura Hub</span>
     </Link>
   );
 }

@@ -23,7 +23,7 @@ export default function ServicesPage() {
       </PageHeader>
 
       {/* a row of doors to each group, which stays in view while you read */}
-      <nav className="sticky top-[4.5rem] z-30 border-y border-white/10 bg-ink-950/75 backdrop-blur-xl" aria-label="Session groups">
+      <nav className="sticky top-16 sm:top-20 z-30 border-y border-white/10 bg-ink-950/75 backdrop-blur-xl" aria-label="Session groups">
         <ul className="no-scrollbar mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-3 sm:px-8">
           {groups.map((group) => (
             <li key={group.id} className="shrink-0">

@@ -7,5 +7,12 @@ export const metadata: Metadata = {
 };
 
 export default function BookPage() {
-  return <BookingLoader />;
+  return (
+    <>
+      <p className="border-y border-gold-300/20 bg-gold-300/5 px-5 py-2.5 text-center text-sm text-gold-200">
+        Booking preview only. Use sample details. No appointment or payment will be made.
+      </p>
+      <BookingLoader />
+    </>
+  );
 }

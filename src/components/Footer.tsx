@@ -7,6 +7,11 @@ import { FacebookIcon, InstagramIcon, WhatsAppIcon } from "./icons";
 const explore = [
   { href: "/practitioners", label: "Find a practitioner" },
   { href: "/services", label: "Sessions and prices" },
+  { href: "/today", label: "Today’s sky" },
+  { href: "/kundli", label: "Free birth chart" },
+  { href: "/tools", label: "Free calculators" },
+  { href: "/guides", label: "Reading guides" },
+  { href: "/experiences", label: "Reports and workshops" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/about", label: "About Satya" },
   { href: "/join", label: "Join as a practitioner" },
@@ -22,7 +27,7 @@ const help = [
 
 export function Footer() {
   return (
-    <footer className="when-near relative mt-24 overflow-x-clip border-t sm:mt-32 border-white/10 bg-ink-950/60 backdrop-blur-sm [--tall:1580px]">
+    <footer className="when-near relative overflow-x-clip border-t border-white/10 bg-ink-950/60 backdrop-blur-sm [--tall:1580px]">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
           <div>

@@ -99,6 +99,8 @@ export type Session = {
   description: string;
   modes: Mode[];
   birthDetails?: boolean;
+  /** Kundli matching: the booking also asks for the other person's birth details, and whether they agree. */
+  twoPeople?: boolean;
   upload?: string;
 };
 
@@ -142,6 +144,7 @@ export const sessions: Session[] = [
     description: "Kundli matching for two people, and a talk about where you fit well and where you may need patience.",
     modes: all,
     birthDetails: true,
+    twoPeople: true,
   },
   {
     slug: "numerology",
@@ -360,6 +363,8 @@ export type Practitioner = {
   monogram: string;
   title: string;
   sample: boolean;
+  /** True only for Satya, who owns the website and also practises on it. */
+  founder?: boolean;
   kinds: KindId[];
   languages: string[];
   years: number;
@@ -371,25 +376,36 @@ export type Practitioner = {
   photo?: string;
 };
 
-/*
- * Satya's own words. The home page, the About page and her profile all read from here,
- * so when her new introduction arrives it is changed in this one place.
- * These sentences come from her answers of 13 December 2026.
- */
+// Adapted from Satya's biography and her earlier account of her years of study.
+// The short quotation on the homepage is verbatim from her introduction.
 export const bio = {
-  // on the home page
   short:
-    "Satya Bhavna has been connected with astrology and spiritual knowledge since childhood, and has about 35 years of practice and study behind her.",
-  // on her profile and the About page
+    "Satya Bhavna is an astrologer and spiritual guide based in Udaipur. Her approach draws on about 35 years of personal study and practice, including time with her Guruji in Rishikesh.",
+  approach: "I believe that healing begins with listening.",
   intro:
-    "I have been connected with astrology and spiritual knowledge since childhood. What I offer comes from about 35 years of practice and study, from my own understanding and intuition, and from listening closely to the people who come to me.",
-  // on the About page
-  path: "My knowledge has grown through my own journey and practical experience of life, not through a formal course.",
-  help: "At Universal Aura Hub, I help people navigate relationship challenges, emotional struggles, loneliness and life’s uncertainties through empathetic conversations, spiritual insights, astrology and aura guidance.",
-  // on all three
-  approach:
-    "My approach is not about giving ready-made answers, but helping you understand yourself, find clarity and discover your own path forward.",
-  closing: "No judgment. No pretence. Just understanding, connection and guidance.",
+    "You can be ready to leave a job and still love the people you work with. You can care deeply for someone and feel unsure about a future together. When we talk, I want to hear both parts of your story.",
+  listening:
+    "If you’re still finding the words for what you feel, we can begin with a moment you keep coming back to. We’ll take it at your pace. You decide how much to share.",
+  education:
+    "At Bundelkhand University in Jhansi, I studied psychology as one of my BA subjects and went on to earn an MA in History. Both subjects made me curious about how people’s circumstances shape the choices they make.",
+  path:
+    "I was drawn to spirituality as a child. I’ve spent about 35 years reading, meditating and exploring astrology through my own practice. Some of the most important lessons came from my Guruji in Rishikesh.",
+  nature:
+    "I feel most at peace in nature. The quiet gives me room to think creatively and to see a familiar problem from a new angle. I try to bring that same openness to our conversations.",
+  practice:
+    "In a Kundli reading, we look at your birth chart together and relate it to the question you brought. My practice also includes palm and face reading, Reiki and chakra balancing. I’m interested in how people use colour and sound in spiritual practice.",
+  healing:
+    "I call my own approach Human Healing. We begin by talking about what’s weighing on you and when you notice it most. If you feel comfortable, I may guide you through a short meditation or an aura practice.",
+  choice:
+    "I believe in free will. My role is to help you see your choices more clearly. The decision is yours, and I respect that same freedom in everyone involved.",
+  scope:
+    "I offer spiritual guidance. I’m not a doctor or a psychologist. If you need medical or mental health care, I’ll encourage you to speak with a qualified professional.",
+  directory:
+    "Satya offers Vedic astrology, meditation and personal guidance for people facing changes at work or in their relationships.",
+  profile:
+    "For a Kundli reading, bring one question you’d like to explore. I’ll walk you through your birth chart in everyday language, and you can pause to ask about anything that catches your attention.",
+  invitation:
+    "If you’d rather talk without a chart, choose personal guidance. You can start by telling me about the last time the question came up and what you wish had gone differently.",
 };
 
 // Satya is real. The other three are invented, so that the directory can be judged with several people in it.
@@ -400,16 +416,16 @@ export const practitioners: Practitioner[] = [
     monogram: "SB",
     title: "Astrologer and Spiritual Guide",
     sample: false,
+    founder: true,
     kinds: ["astrologer", "guide", "aura", "meditation"],
     languages: ["Hindi", "English", "Urdu", "Sanskrit"],
     years: 35,
     specialities: ["Vedic astrology", "Aura reading", "Human Healing", "Meditation"],
-    about:
-      "Connected with astrology and spiritual knowledge since childhood, with about 35 years of practice and study behind her.",
+    about: bio.directory,
     hours: "Every day, 10 am to 10 pm",
     tones: ["#f5a8e8", "#7c83ff"],
-    // Her photo is left empty for now. To add it: put the file in web/public and name it here.
-    // photo: "/satya.jpg",
+    // The file is in the public folder. Give a new photo a new file name, or visitors may see the old one for some hours.
+    photo: "/satya.webp",
   },
   {
     slug: "sample-astrologer",
@@ -459,20 +475,20 @@ export const sessionsFor = (p: Practitioner) => sessions.filter((s) => p.kinds.i
 
 export const faqs: { q: string; a: string }[] = [
   {
-    q: "Are sessions online?",
-    a: "Yes. All sessions are online, by video, voice or chat, here on the website, so you can join from home.",
+    q: "Is a free Kundli the same as a session?",
+    a: "The free chart shows where the planets were at your birth. In a paid session, you and Satya look at the chart together and discuss your own question. You can also choose a session that doesn’t involve a chart.",
   },
   {
-    q: "How do I book?",
-    a: "Choose who you would like to speak with, pick a session and a time, and pay. Your confirmation and link arrive by email straight away.",
+    q: "Can I book an online session now?",
+    a: "You can try the booking steps with sample details, including a choice of video, voice or chat for a Kundli reading. This preview doesn’t reserve a time or take payment. To ask about availability, contact Satya directly.",
   },
   {
     q: "What does a session cost, and how long is it?",
-    a: "A session costs ₹500 for 30 minutes or ₹1,000 for one hour. Nothing is added at payment.",
+    a: `A session costs ${rupees(rates[0].price)} for ${rates[0].minutes} minutes or ${rupees(rates[1].price)} for ${rates[1].minutes} minutes.`,
   },
   {
-    q: "Can I talk openly about personal problems?",
-    a: "Yes. Video and voice sessions are not recorded. Chat messages, and anything you write when you book, are stored securely, and only you and your practitioner can read them. The owner of this website can open them in three cases only: when you or your practitioner make a complaint, when the law requires it, or when there is reason to fear for someone's life. Each opening is recorded. You can ask us to delete your messages. We stop using them at once, and erase them fully when the time the law requires us to keep records has passed.",
+    q: "What if I don’t know my exact time of birth?",
+    a: "Choose “About right” or “I do not know it” when entering your details for a reading. The rising sign and houses depend on the time, so the free chart needs an exact time. Numerology only needs your birth date.",
   },
   {
     q: "Can a reading tell me my future?",
@@ -480,7 +496,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How does a palm or face reading work online?",
-    a: "On a video session you show your palms or your face to the practitioner. For a palm reading you can also send clear photos of both palms when you book. Only your practitioner sees them, and they are removed 30 days after the session.",
+    a: "On a video call you can show your palms or face to the practitioner. Please keep personal photos out of this booking preview.",
   },
   {
     q: "Is counselling by psychologists available?",

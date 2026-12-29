@@ -59,7 +59,7 @@ export function AdminBoard() {
               <li key={label} className="shrink-0">
                 <span
                   className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-bold ${
-                    label === "Rate chart" ? "bg-gold-300 text-ink-900" : "text-mist-200"
+                    label === "Rate chart" ? "bg-gold-300 text-ink-900" : "text-mist-400"
                   }`}
                 >
                   <Icon className="h-4 w-4" /> {label}

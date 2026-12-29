@@ -40,17 +40,17 @@ const manrope = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Universal Aura Hub: astrology, aura and guidance, online",
+    default: "Satya Bhavna · Vedic astrology and spiritual guidance | Universal Aura Hub",
     template: "%s · Universal Aura Hub",
   },
   description:
-    "A space to be heard, understood and rediscover yourself. Astrology, aura and energy sessions and personal guidance with Satya Bhavna, online and one-to-one.",
+    "Explore your Kundli with Satya Bhavna in a private online session. Discover your Moon sign, try numerology and see the sky over Udaipur today.",
   // The preview should not appear in search results. Remove this line at launch.
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05041a",
+  themeColor: "#fffaf3",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -62,12 +62,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <RevealScript />
         <Sky />
-        <PreviewBar />
         <Nav />
         {/* Anything that sticks out at the sides (a glow, a step sliding in) is cut here. Otherwise a phone makes the whole page wider. */}
         <main id="content" tabIndex={-1} className="overflow-x-clip outline-none">
           {children}
         </main>
+        <PreviewBar />
         <Footer />
       </body>
     </html>

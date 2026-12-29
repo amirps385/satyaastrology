@@ -1,6 +1,6 @@
 # The wheel and the fonts
 
-The brass wheel on the home page shows the real sky. The twelve signs stand on the outer ring and the twenty-seven nakshatras on the inner one. The nine planets stand where they are at this moment, and the rising sign is the one over Udaipur. As a visitor scrolls, the wheel turns to face them and becomes a North Indian chart.
+The brass wheel in Today’s sky and Free Kundli shows the sky for a given time and place. The twelve signs stand on the outer ring and the twenty-seven nakshatras on the inner one. Today’s sky uses Udaipur, while Free Kundli uses the selected birthplace. Visitors switch between the wheel and a North Indian chart with the buttons below it.
 
 ## Where the sky comes from
 

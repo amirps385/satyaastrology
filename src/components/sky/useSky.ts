@@ -23,7 +23,9 @@ export function useSky(): Sky | undefined {
       const { skyAt } = await import("@/lib/sky");
       if (gone) return;
       const fresh = skyAt(Date.now());
-      setSky((known) => (known && looks(known) === looks(fresh) ? known : fresh));
+      // The homepage also shows the calendar day in India. Refresh it across midnight.
+      const localDay = (at: number) => Math.floor((at + 330 * 60_000) / 86_400_000);
+      setSky((known) => (known && localDay(known.at) === localDay(fresh.at) && looks(known) === looks(fresh) ? known : fresh));
     };
     // Reading and tapping come first.
     const idle = "requestIdleCallback" in window ? requestIdleCallback(look, { timeout: 1200 }) : undefined;

@@ -1,3 +1,5 @@
+import { useId } from "react";
+
 /**
  * A North Indian chart: a square crossed by its diagonals and a diamond, which makes twelve houses.
  * House 1 is the top-centre diamond, and the houses run anticlockwise from there.
@@ -34,24 +36,26 @@ export function KundliChart({
   title: string;
   className?: string;
 }) {
+  // Two charts can stand on one page, so each has its own names for its colours.
+  const id = useId();
   return (
     <svg viewBox={`-6 -6 ${S + 12} ${S + 12}`} role="img" aria-label={title} className={className}>
       <defs>
-        <linearGradient id="chart-line" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`${id}line`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#fde6ae" />
           <stop offset="0.5" stopColor="#f5a8e8" />
           <stop offset="1" stopColor="#6ee7f5" />
         </linearGradient>
-        <radialGradient id="chart-fill" cx="0.5" cy="0.5" r="0.7">
+        <radialGradient id={`${id}fill`} cx="0.5" cy="0.5" r="0.7">
           <stop offset="0" stopColor="#2a1f73" stopOpacity="0.55" />
           <stop offset="1" stopColor="#0d0a2c" stopOpacity="0.2" />
         </radialGradient>
-        <clipPath id="chart-corners">
+        <clipPath id={`${id}corners`}>
           <rect x="0" y="0" width={S} height={S} rx="10" />
         </clipPath>
       </defs>
-      <rect x="0" y="0" width={S} height={S} rx="10" fill="url(#chart-fill)" stroke="url(#chart-line)" strokeWidth="1.6" />
-      <g stroke="url(#chart-line)" strokeWidth="1.2" fill="none" opacity="0.85" clipPath="url(#chart-corners)">
+      <rect x="0" y="0" width={S} height={S} rx="10" fill={`url(#${id}fill)`} stroke={`url(#${id}line)`} strokeWidth="1.6" />
+      <g stroke={`url(#${id}line)`} strokeWidth="1.2" fill="none" opacity="0.85" clipPath={`url(#${id}corners)`}>
         <path d={`M0 0L${S} ${S}M${S} 0L0 ${S}`} />
         <path d={`M${h} 0L${S} ${h}L${h} ${S}L0 ${h}Z`} />
       </g>

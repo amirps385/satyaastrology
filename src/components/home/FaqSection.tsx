@@ -10,8 +10,8 @@ export function FaqSection() {
     <section className="when-near relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24 [--tall:1112px]">
       <div className="grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
         <div>
-          <SectionHeading eyebrow="Common questions" title="Before you book.">
-            Short, honest answers. If yours is not here, ask a person.
+          <SectionHeading eyebrow="Common questions" title="Before you book">
+            If you’re unsure which session to choose, ask Satya about the question you’d like to bring.
           </SectionHeading>
           <Reveal delay={0.15} className="mt-8 flex flex-wrap gap-3">
             <a href={site.whatsappHref} target="_blank" rel="noreferrer" className="btn btn-ghost">

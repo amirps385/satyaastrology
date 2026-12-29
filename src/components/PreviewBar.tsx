@@ -3,7 +3,7 @@ import Link from "next/link";
 /** A thin strip that says this is a design preview, with doors to the two inside screens. Remove it at launch. */
 export function PreviewBar() {
   return (
-    <aside aria-label="Design preview" className="relative z-[60] border-b border-white/10 bg-ink-800/80 text-xs text-mist-200 backdrop-blur">
+    <aside aria-label="Design preview" className="relative mt-20 border-t border-white/10 bg-ink-800/80 text-xs text-mist-200 backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-5 py-2 sm:justify-between sm:px-8">
         <p>
           <span className="mr-2 rounded-full bg-gold-300 px-2 py-0.5 font-bold text-ink-900">Design preview</span>

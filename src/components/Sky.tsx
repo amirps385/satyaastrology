@@ -6,15 +6,15 @@ export function Sky() {
       <div className="sky-stars animate-twinkle" />
       <div
         className="sky-blob animate-drift"
-        style={{ width: "46vw", height: "46vw", left: "-12vw", top: "-14vw", background: "#5b3bd6" }}
+        style={{ width: "46vw", height: "46vw", left: "-12vw", top: "-14vw", background: "#69223c", opacity: 0.27 }}
       />
       <div
         className="sky-blob animate-drift-slow"
-        style={{ width: "36vw", height: "36vw", right: "-10vw", top: "28vh", background: "#b04ad8", opacity: 0.26 }}
+        style={{ width: "36vw", height: "36vw", right: "-10vw", top: "28vh", background: "#813751", opacity: 0.16 }}
       />
       <div
         className="sky-blob animate-drift"
-        style={{ width: "42vw", height: "42vw", left: "22vw", bottom: "-24vw", background: "#1fa6c9", opacity: 0.2 }}
+        style={{ width: "42vw", height: "42vw", left: "22vw", bottom: "-24vw", background: "#593647", opacity: 0.2 }}
       />
       <div className="grain" />
     </div>

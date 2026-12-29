@@ -19,7 +19,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/practitioners/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const person = practitioners.find((p) => p.slug === slug);
-  return { title: person ? `${person.name}, ${person.title}` : "Practitioner" };
+  return {
+    title: person ? `${person.name}, ${person.title}` : "Practitioner",
+    description: person?.about,
+  };
 }
 
 export default async function PractitionerPage({ params }: PageProps<"/practitioners/[slug]">) {
@@ -34,13 +37,15 @@ export default async function PractitionerPage({ params }: PageProps<"/practitio
         {/* the person */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <Reveal opening>
-            <div className="edge p-3">
+            {/* On a tablet the picture and the details stand side by side; one above the other, the picture would fill the screen. */}
+            <div className="edge p-3 sm:grid sm:grid-cols-[17rem_minmax(0,1fr)] sm:items-center sm:gap-4 lg:block">
               <Portrait
                 monogram={person.monogram}
                 tones={person.tones}
                 photo={person.photo}
                 name={person.name}
                 note={person.sample ? "Sample profile" : "Photo to be added"}
+                atTop
               />
               <div className="px-4 pb-5 pt-6">
                 <h1 className="display text-[2.1rem] font-normal leading-tight text-mist-50">{person.name}</h1>
@@ -49,7 +54,7 @@ export default async function PractitionerPage({ params }: PageProps<"/practitio
                 <dl className="mt-6 space-y-3 text-sm text-mist-200">
                   <div className="flex items-start gap-3">
                     <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-gold-300" />
-                    <dd>About {person.years} years of practice</dd>
+                    <dd>About {person.years} years of {person.founder ? "personal study and practice" : "practice"}</dd>
                   </div>
                   <div className="flex items-start gap-3">
                     <ScriptIcon className="mt-0.5 h-4 w-4 shrink-0 text-aura-rose" />
@@ -59,7 +64,7 @@ export default async function PractitionerPage({ params }: PageProps<"/practitio
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-aura-cyan" />
                     <dd>{person.hours}</dd>
                   </div>
-                  {!person.sample && (
+                  {person.founder && (
                     <div className="flex items-start gap-3">
                       <BadgeCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
                       <dd>Founder of Universal Aura Hub</dd>
@@ -88,13 +93,13 @@ export default async function PractitionerPage({ params }: PageProps<"/practitio
           )}
 
           <Reveal opening>
-            <p className="eyebrow">About</p>
+            <p className="eyebrow">{person.founder ? "A session with Satya" : "About"}</p>
             {person.sample ? (
               <p className="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-mist-200">{person.about}</p>
             ) : (
               <div className="mt-4 max-w-2xl space-y-4 text-[1.05rem] leading-relaxed text-mist-200">
-                <p>{bio.intro}</p>
-                <p>{bio.approach}</p>
+                <p>{bio.profile}</p>
+                <p>{bio.invitation}</p>
                 <Link href="/about" className="inline-flex items-center gap-2 font-bold text-gold-200 underline-offset-4 hover:underline">
                   Read more about Satya <ArrowRight className="h-4 w-4" />
                 </Link>

@@ -1,5 +1,12 @@
 import Image from "next/image";
 
+/** How wide the picture is on the screen, so that a small frame never fetches a large file. */
+const shownWidth = {
+  lg: "(min-width: 1024px) 28rem, (min-width: 480px) 24rem, 90vw",
+  sm: "(min-width: 640px) 11rem, 6rem",
+  xs: "(min-width: 640px) 6rem, 5rem",
+};
+
 /**
  * A person's picture. Without a photo it shows their initials inside rings of their own colours.
  * With a photo (a file in the public folder), the photo fills the same frame.
@@ -14,6 +21,7 @@ export function Portrait({
   size = "lg",
   width = "w-full",
   corners = "rounded-[1.75rem]",
+  atTop = false,
 }: {
   monogram: string;
   tones: [string, string];
@@ -26,6 +34,8 @@ export function Portrait({
   /** The width class. It is a prop because two width classes on one element fight each other. */
   width?: string;
   corners?: string;
+  /** For a picture on the first screen of a page: the browser fetches it at once and does not wait for scrolling. */
+  atTop?: boolean;
 }) {
   const [a, b] = tones;
   return (
@@ -45,7 +55,15 @@ export function Portrait({
         </div>
       )}
       {photo && (
-        <Image src={photo} alt={name ? `Portrait of ${name}` : ""} fill sizes="(min-width: 1024px) 28rem, 90vw" className="object-cover" />
+        <Image
+          src={photo}
+          alt={name ? `Portrait of ${name}` : ""}
+          fill
+          sizes={shownWidth[size]}
+          loading={atTop ? "eager" : "lazy"}
+          fetchPriority={atTop ? "high" : undefined}
+          className="object-cover"
+        />
       )}
       {note && !photo && (
         <p className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/15 bg-black/25 px-3 py-1 text-[0.68rem] font-semibold tracking-wide text-mist-200 backdrop-blur">

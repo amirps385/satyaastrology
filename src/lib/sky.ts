@@ -6,16 +6,16 @@ import { turn, type GrahaId, type Sky } from "./zodiac";
  *
  * - The zodiac is sidereal, with the Lahiri (Chitrapaksha) offset that Indian almanacs use.
  * - Rahu is the mean node of the Moon, and Ketu stands opposite.
- * - The rising sign is for Udaipur.
+ * - The rising sign uses the given place, defaulting to Udaipur for the daily sky.
  *
  * On 22 December 2026 this was compared with Swiss Ephemeris 2.10.03. See art/README.md for the result.
- * It draws the wheel on the home page. It is not the chart service for clients' own kundlis.
+ * The public calculators show approximate charts. Professional readings still need a validated chart service.
  */
 
 const UDAIPUR = { latitude: 24.5854, longitude: 73.7125 };
 const RAD = Math.PI / 180;
 
-export function skyAt(moment: number): Sky {
+export function skyAt(moment: number, place = UDAIPUR): Sky {
   const time = MakeTime(new Date(moment));
   const T = time.tt / 36525; // centuries since the year 2000
   const tilt = e_tilt(time);
@@ -30,9 +30,9 @@ export function skyAt(moment: number): Sky {
   const rahu = turn(node + tilt.dpsi / 3600 - offset);
 
   // The point of the zodiac that is rising in the east.
-  const sky = (SiderealTime(time) * 15 + UDAIPUR.longitude) * RAD;
+  const sky = (SiderealTime(time) * 15 + place.longitude) * RAD;
   const lean = tilt.tobl * RAD;
-  const rising = Math.atan2(Math.cos(sky), -(Math.sin(sky) * Math.cos(lean) + Math.tan(UDAIPUR.latitude * RAD) * Math.sin(lean)));
+  const rising = Math.atan2(Math.cos(sky), -(Math.sin(sky) * Math.cos(lean) + Math.tan(place.latitude * RAD) * Math.sin(lean)));
 
   const planets: [GrahaId, number][] = [
     ["sun", sidereal(SunPosition(time).elon)],

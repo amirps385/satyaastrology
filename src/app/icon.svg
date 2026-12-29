@@ -1,13 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <radialGradient id="o" cx="0.34" cy="0.3" r="0.8">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.18" stop-color="#f9c2ee"/>
-      <stop offset="0.55" stop-color="#8b6cff"/>
-      <stop offset="1" stop-color="#170e4a"/>
-    </radialGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="#05041a"/>
-  <circle cx="32" cy="32" r="25" fill="none" stroke="#f7d386" stroke-opacity="0.55" stroke-width="1.5"/>
-  <circle cx="32" cy="32" r="17" fill="url(#o)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-36 -36 72 72">
+  <rect x="-36" y="-36" width="72" height="72" rx="16" fill="#75243f"/>
+  <defs><path id="petal" d="M0 -9 Q-11 -17 0 -27 Q11 -17 0 -9Z"/></defs>
+  <g stroke="#ffdf98" stroke-width="2.4" fill="none">
+    <use href="#petal" transform="rotate(0)"/>
+    <use href="#petal" transform="rotate(30)"/>
+    <use href="#petal" transform="rotate(60)"/>
+    <use href="#petal" transform="rotate(90)"/>
+    <use href="#petal" transform="rotate(120)"/>
+    <use href="#petal" transform="rotate(150)"/>
+    <use href="#petal" transform="rotate(180)"/>
+    <use href="#petal" transform="rotate(210)"/>
+    <use href="#petal" transform="rotate(240)"/>
+    <use href="#petal" transform="rotate(270)"/>
+    <use href="#petal" transform="rotate(300)"/>
+    <use href="#petal" transform="rotate(330)"/>
+    <circle r="8.5"/>
+  </g>
+  <path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7" fill="#ffdf98"/>
 </svg>

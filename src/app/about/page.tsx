@@ -1,4 +1,4 @@
-import { ArrowRight, Clock, Mail, MapPin, Phone, ShieldAlert } from "lucide-react";
+import { ArrowRight, Clock, Mail, MapPin, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FacebookIcon, InstagramIcon, ScriptIcon, WhatsAppIcon } from "@/components/icons";
@@ -9,7 +9,7 @@ import { bio, practitioners, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Satya Bhavna",
-  description: "Satya Bhavna has been connected with astrology and spiritual knowledge since childhood, with about 35 years of practice and study.",
+  description: "Meet Satya Bhavna, an astrologer and spiritual guide in Udaipur. Read about her education in Jhansi, her time in Rishikesh and how she approaches a session.",
 };
 
 export default function AboutPage() {
@@ -21,28 +21,23 @@ export default function AboutPage() {
         <Reveal opening>
           <TiltCard max={7} className="mx-auto max-w-sm lg:max-w-none">
             <div className="edge p-3">
-              <Portrait monogram={satya.monogram} tones={satya.tones} photo={satya.photo} name={satya.name} note="Photo to be added" />
+              <Portrait monogram={satya.monogram} tones={satya.tones} photo="/satya-study.webp" name="Satya Bhavna, AI-assisted portrait" atTop />
             </div>
           </TiltCard>
         </Reveal>
 
         <div>
           <Reveal opening>
-            <p className="eyebrow">About Satya Bhavna</p>
-            <h1 className="display mt-4 text-[clamp(2.2rem,5.2vw,4rem)] font-normal text-mist-50">
-              Sometimes, all you need is someone who <span className="text-aura italic">truly listens</span> and
-              understands you.
+            <p className="eyebrow">Founder of Universal Aura Hub</p>
+            <h1 className="display mt-4 text-[clamp(2.4rem,5.2vw,4.4rem)] font-normal text-mist-50">
+              I’m <em className="text-aura">{satya.name}</em>
             </h1>
-            <p className="mt-4 font-semibold text-gold-200">{satya.title}</p>
+            <p className="mt-4 font-semibold text-gold-200">{satya.title} in Udaipur</p>
           </Reveal>
 
           <Reveal opening delay={0.1} className="mt-8 max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-mist-200">
-            <p>
-              {bio.intro} {bio.path}
-            </p>
-            <p>{bio.help}</p>
-            <p>{bio.approach}</p>
-            <p className="display text-2xl italic text-mist-50">{bio.closing}</p>
+            <p>{bio.intro}</p>
+            <p>{bio.listening}</p>
           </Reveal>
 
           <Reveal opening delay={0.2} className="mt-9 flex flex-wrap gap-3">
@@ -57,52 +52,31 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Human Healing */}
-      <section className="pt-24 lg:pt-32">
+      <section className="mt-16 grid gap-6 border-y border-gold-200/20 py-12 sm:py-16 lg:mt-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal>
-          <div className="edge relative isolate overflow-hidden p-8 sm:p-14">
-            <div className="absolute inset-0 -z-10 opacity-70 [background:radial-gradient(50%_70%_at_0%_0%,rgba(245,168,232,0.25),transparent_70%),radial-gradient(50%_70%_at_100%_100%,rgba(110,231,245,0.2),transparent_70%)]" aria-hidden />
-            <p className="eyebrow">Our speciality</p>
-            <h2 className="display mt-4 text-[clamp(2rem,4.6vw,3.4rem)] font-normal text-mist-50">Human Healing</h2>
-            <p className="mt-6 max-w-3xl text-[1.08rem] leading-relaxed text-mist-200">
-              Beyond ordinary guidance, we focus on understanding the human being as a whole. Emotional understanding,
-              spiritual connection, energy awareness and personalized guidance come together to help you rediscover your
-              inner strength and balance.
-            </p>
-            <p className="display mt-8 text-[1.6rem] italic text-aura">Your journey matters. Your emotions matter. You matter.</p>
-          </div>
+          <p className="eyebrow">My background</p>
+          <h2 className="display mt-4 text-4xl text-mist-50 sm:text-5xl">What shaped my practice</h2>
+        </Reveal>
+        <Reveal className="max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-mist-200">
+          <p>{bio.path}</p>
+          <p>{bio.education}</p>
+          <p>{bio.nature}</p>
         </Reveal>
       </section>
 
-      {/* limits and the hub */}
-      <section className="grid gap-6 pt-6 lg:grid-cols-2">
+      <section className="grid gap-6 pt-12 sm:pt-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
         <Reveal>
-          <div className="glass h-full rounded-[1.75rem] p-8 sm:p-10">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-aura-rose">
-              <ShieldAlert className="h-5 w-5" />
-            </span>
-            <h2 className="display mt-6 text-3xl font-normal text-mist-50">What I do not do</h2>
-            <p className="mt-4 leading-relaxed text-mist-300">
-              I am not a doctor or a psychologist, and I do not diagnose or treat illness. If I feel you need medical or
-              mental-health care, I will tell you so and encourage you to see a qualified professional. Astrology and
-              energy work can sit beside that care. They do not replace it.
-            </p>
-          </div>
+          <p className="eyebrow">Working together</p>
+          <h2 className="display mt-4 text-4xl text-mist-50 sm:text-5xl">What we can explore</h2>
         </Reveal>
-        <Reveal delay={0.1}>
-          <div className="glass h-full rounded-[1.75rem] p-8 sm:p-10">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/5">
-              <span className="orb h-6 w-6" style={{ boxShadow: "0 0 18px 2px rgba(167,139,250,0.7)" }} />
-            </span>
-            <h2 className="display mt-6 text-3xl font-normal text-mist-50">About Universal Aura Hub</h2>
-            <p className="mt-4 leading-relaxed text-mist-300">
-              Our vision is a trusted place where people can find spiritual guidance, astrology, emotional support and
-              healing practices together, built on trust, transparency, authenticity and meaningful human connections.
-            </p>
-            <p className="mt-4 leading-relaxed text-mist-300">
-              Other practitioners will join over time. Satya personally checks each one before they appear here.
-            </p>
-          </div>
+        <Reveal className="max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-mist-200">
+          <p>{bio.practice}</p>
+          <p>{bio.healing}</p>
+          <p className="display-sm text-2xl leading-snug text-gold-100">{bio.choice}</p>
+          <p className="border-t border-white/10 pt-5 text-base leading-relaxed text-mist-300">{bio.scope}</p>
+          <Link href={`/practitioners/${satya.slug}`} className="inline-flex items-center gap-2 py-2 font-bold text-gold-200 underline-offset-4 hover:underline">
+            Explore my sessions <ArrowRight className="size-4" aria-hidden />
+          </Link>
         </Reveal>
       </section>
 
@@ -110,7 +84,7 @@ export default function AboutPage() {
       <section className="pt-24 lg:pt-28">
         <Reveal>
           <p className="eyebrow">Contact</p>
-          <h2 className="display mt-4 text-[clamp(2rem,4.4vw,3.2rem)] font-normal text-mist-50">Talk to us.</h2>
+          <h2 className="display mt-4 text-[clamp(2rem,4.4vw,3.2rem)] font-normal text-mist-50">Get in touch</h2>
         </Reveal>
         <Reveal delay={0.1} className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[

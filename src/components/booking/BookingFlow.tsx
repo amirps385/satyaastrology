@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check, CircleAlert, LifeBuoy, Lock, MessageCircle, Phone, ShieldCheck, Video, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, LifeBuoy, Lock, MessageCircle, Phone, ShieldCheck, Video, X } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
@@ -19,6 +19,7 @@ import {
   type Practitioner,
 } from "@/lib/content";
 import { Portrait } from "../Portrait";
+import { BirthFields, birthLimits, birthMissing, noBirth } from "./BirthFields";
 import { circle, frame, progress, questions, steps, title } from "./top";
 
 const modeIcon: Record<Mode, typeof Video> = { video: Video, voice: Phone, chat: MessageCircle };
@@ -40,8 +41,6 @@ function readSaved(): Saved | undefined {
   return Array.isArray(saved?.trail) ? saved : undefined;
 }
 const stepAddress = (step: number) => `/book?step=${step + 1}`;
-
-type Birth = { date: string; time: string; accuracy: "exact" | "approximate" | "unknown"; place: string };
 
 function clock(minutes: number) {
   const h = Math.floor(minutes / 60);
@@ -149,8 +148,11 @@ export default function BookingFlow() {
   const [dayKey, setDayKey] = useState<string | undefined>(saved?.day);
   const [time, setTime] = useState<number | undefined>(saved?.time);
   const [question, setQuestion] = useState("");
-  const [birth, setBirth] = useState<Birth>({ date: "", time: "", accuracy: "exact", place: "" });
-  const [share, setShare] = useState(false);
+  const [birth, setBirth] = useState(noBirth);
+  const [other, setOther] = useState(noBirth); // the second person, for Kundli matching
+  // A tick counts only for the practitioner and the session it was given for. Choosing someone else clears it.
+  const [shareFor, setShareFor] = useState("");
+  const [agreedFor, setAgreedFor] = useState("");
   const [done, setDone] = useState(false);
   const [onlyGroup, setOnlyGroup] = useState<GroupId | undefined>();
 
@@ -190,16 +192,10 @@ export default function BookingFlow() {
   const refundOpen = refundBy !== undefined && refundBy > now;
 
   // Birth dates: the site is for adults, so the latest date allowed is 18 years before today in India.
-  const thisDay = indiaDate(now);
-  const latestBirth = `${Number(thisDay.slice(0, 4)) - 18}${thisDay.slice(4)}`;
-  const birthDateError =
-    birth.date === ""
-      ? ""
-      : birth.date < "1900-01-01" || birth.date > thisDay
-        ? "Please check the year."
-        : birth.date > latestBirth
-          ? "Sessions are for adults aged 18 and over."
-          : "";
+  const limits = birthLimits(indiaDate(now));
+  const consentKey = `${person?.slug}/${session?.slug}`;
+  const share = shareFor === consentKey;
+  const otherAgrees = agreedFor === consentKey;
 
   // What is still missing on each step, in words. An empty text means the step is complete.
   const first = person?.name.split(" ")[0];
@@ -213,17 +209,11 @@ export default function BookingFlow() {
         : timeOpen
           ? ""
           : "That time has just closed. Please choose another.",
-    session?.birthDetails && birth.date === ""
-      ? "Add the date of birth."
-      : session?.birthDetails && birthDateError
-        ? birthDateError
-        : session?.birthDetails && birth.accuracy !== "unknown" && birth.time === ""
-          ? "Add the time of birth, or say you do not know it."
-          : session?.birthDetails && birth.place.trim().length < 2
-            ? "Add the place of birth."
-            : share
-              ? ""
-              : `Tick the box to share this with ${first}.`,
+    (session?.birthDetails && birthMissing(birth, limits)) ||
+      (session?.twoPeople && birthMissing(other, limits, true)) ||
+      (session?.twoPeople && !otherAgrees && "Tick the box to say that the other person agrees.") ||
+      (!share && `Tick the box to share this with ${first}.`) ||
+      "",
     "",
   ];
 
@@ -558,85 +548,35 @@ export default function BookingFlow() {
               {step === 3 && session && person && (
                 <div className="space-y-8">
                   {session.birthDetails && (
-                    <div className="glass rounded-3xl p-6 sm:p-7">
-                      <h2 className="font-bold text-mist-50">Birth details</h2>
-                      <p className="mt-1 text-sm text-mist-300">
-                        {person.name.split(" ")[0]} needs these to prepare your chart before the session.
-                      </p>
-                      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                        <label className="block text-sm font-semibold text-mist-200">
-                          Date of birth
-                          <input
-                            type="date"
-                            className="field mt-2"
-                            min="1900-01-01"
-                            max={latestBirth}
-                            value={birth.date}
-                            aria-invalid={birthDateError !== ""}
-                            aria-describedby={birthDateError ? "birth-date-error" : undefined}
-                            onChange={(e) => setBirth({ ...birth, date: e.target.value })}
-                          />
-                          {birthDateError && (
-                            <span id="birth-date-error" className="mt-2 flex gap-1.5 text-xs font-semibold text-gold-200">
-                              <CircleAlert className="h-4 w-4 shrink-0" /> {birthDateError}
-                            </span>
-                          )}
-                        </label>
-                        <label className="block text-sm font-semibold text-mist-200">
-                          Time of birth
-                          <input
-                            type="time"
-                            className="field mt-2 disabled:opacity-40"
-                            value={birth.time}
-                            disabled={birth.accuracy === "unknown"}
-                            onChange={(e) => setBirth({ ...birth, time: e.target.value })}
-                          />
-                        </label>
-                      </div>
-                      <fieldset className="mt-4">
-                        <legend className="text-sm font-semibold text-mist-200">How sure are you of the time?</legend>
-                        <div className="mt-2 flex flex-wrap gap-2">
-                          {(
-                            [
-                              ["exact", "Exact"],
-                              ["approximate", "About right"],
-                              ["unknown", "I do not know it"],
-                            ] as const
-                          ).map(([value, label]) => (
-                            <button
-                              key={value}
-                              type="button"
-                              aria-pressed={birth.accuracy === value}
-                              onClick={() => setBirth({ ...birth, accuracy: value })}
-                              className={`rounded-full border px-4 py-2 text-sm font-bold transition-all ${
-                                birth.accuracy === value
-                                  ? "border-gold-300 bg-gold-300 text-ink-900"
-                                  : "border-white/15 bg-white/5 text-mist-200 hover:border-white/30"
-                              }`}
-                            >
-                              {label}
-                            </button>
-                          ))}
-                        </div>
-                        {birth.accuracy === "unknown" && (
-                          <p className="mt-3 flex gap-2 text-xs leading-relaxed text-gold-100">
-                            <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
-                            Without a birth time, the chart cannot show the ascendant, the houses or exact periods. Your
-                            practitioner will explain what can still be read.
-                          </p>
-                        )}
-                      </fieldset>
-                      <label className="mt-4 block text-sm font-semibold text-mist-200">
-                        Place of birth
+                    <BirthFields
+                      id="birth"
+                      title={session.twoPeople ? "Your birth details" : "Birth details"}
+                      why={`${first} needs these to prepare your chart before the session.`}
+                      birth={birth}
+                      onChange={setBirth}
+                      limits={limits}
+                    />
+                  )}
+                  {session.twoPeople && (
+                    <BirthFields
+                      id="other-birth"
+                      title="The other person's birth details"
+                      why={`Kundli matching compares two charts, so ${first} needs both.`}
+                      birth={other}
+                      onChange={setOther}
+                      limits={limits}
+                      second
+                    >
+                      <label className="mt-5 flex cursor-pointer items-start gap-3 text-sm text-mist-200">
                         <input
-                          type="text"
-                          className="field mt-2"
-                          placeholder="City, state, country"
-                          value={birth.place}
-                          onChange={(e) => setBirth({ ...birth, place: e.target.value })}
+                          type="checkbox"
+                          checked={otherAgrees}
+                          onChange={(e) => setAgreedFor(e.target.checked ? consentKey : "")}
+                          className="mt-0.5 h-5 w-5 shrink-0 accent-[#f7d386]"
                         />
+                        <span>This person knows that I am sharing their birth details, and agrees.</span>
                       </label>
-                    </div>
+                    </BirthFields>
                   )}
 
                   <div className="glass rounded-3xl p-6 sm:p-7">
@@ -667,12 +607,15 @@ export default function BookingFlow() {
                     <input
                       type="checkbox"
                       checked={share}
-                      onChange={(e) => setShare(e.target.checked)}
+                      onChange={(e) => setShareFor(e.target.checked ? consentKey : "")}
                       className="mt-0.5 h-5 w-5 shrink-0 accent-[#f7d386]"
                     />
                     <span>
                       Share these details with <strong className="text-white">{person.name}</strong> for this session. No
                       other practitioner can see them.
+                      {/* In Satya's own sessions she is the practitioner and sees them anyway. */}
+                      {!person.founder &&
+                        " The owner of this website can open them only if there is a complaint, a legal order or a fear for someone’s life."}
                     </span>
                   </label>
 
